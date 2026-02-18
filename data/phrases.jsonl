@@ -1,0 +1,100 @@
+{"id": "1", "zh": "你好", "pinyin": "nǐ hǎo", "en_gloss": "Hello", "tags": ["greeting"]}
+{"id": "2", "zh": "谢谢", "pinyin": "xiè xie", "en_gloss": "Thank you", "tags": ["greeting"]}
+{"id": "3", "zh": "再见", "pinyin": "zài jiàn", "en_gloss": "Goodbye", "tags": ["greeting"]}
+{"id": "4", "zh": "对不起", "pinyin": "duì bu qǐ", "en_gloss": "Sorry", "tags": ["greeting"]}
+{"id": "5", "zh": "请", "pinyin": "qǐng", "en_gloss": "Please", "tags": ["greeting"]}
+{"id": "6", "zh": "我是", "pinyin": "wǒ shì", "en_gloss": "I am", "tags": ["verb", "basic"]}
+{"id": "7", "zh": "你是", "pinyin": "nǐ shì", "en_gloss": "You are", "tags": ["verb", "basic"]}
+{"id": "8", "zh": "有", "pinyin": "yǒu", "en_gloss": "Have", "tags": ["verb"]}
+{"id": "9", "zh": "去", "pinyin": "qù", "en_gloss": "Go", "tags": ["verb"]}
+{"id": "10", "zh": "来", "pinyin": "lái", "en_gloss": "Come", "tags": ["verb"]}
+{"id": "11", "zh": "吃", "pinyin": "chī", "en_gloss": "Eat", "tags": ["verb", "food"]}
+{"id": "12", "zh": "喝", "pinyin": "hē", "en_gloss": "Drink", "tags": ["verb", "food"]}
+{"id": "13", "zh": "吃饭", "pinyin": "chī fàn", "en_gloss": "Eat a meal", "tags": ["food", "verb"]}
+{"id": "14", "zh": "喝水", "pinyin": "hē shuǐ", "en_gloss": "Drink water", "tags": ["food", "verb"]}
+{"id": "15", "zh": "好吃", "pinyin": "hǎo chī", "en_gloss": "Delicious", "tags": ["food"]}
+{"id": "16", "zh": "一", "pinyin": "yī", "en_gloss": "One", "tags": ["numbers"]}
+{"id": "17", "zh": "二", "pinyin": "èr", "en_gloss": "Two", "tags": ["numbers"]}
+{"id": "18", "zh": "三", "pinyin": "sān", "en_gloss": "Three", "tags": ["numbers"]}
+{"id": "19", "zh": "四", "pinyin": "sì", "en_gloss": "Four", "tags": ["numbers"]}
+{"id": "20", "zh": "五", "pinyin": "wǔ", "en_gloss": "Five", "tags": ["numbers"]}
+{"id": "21", "zh": "你好吗", "pinyin": "nǐ hǎo ma", "en_gloss": "How are you", "tags": ["greeting", "basic"]}
+{"id": "22", "zh": "我很好", "pinyin": "wǒ hěn hǎo", "en_gloss": "I am very well", "tags": ["greeting", "basic"]}
+{"id": "23", "zh": "你叫什么名字", "pinyin": "nǐ jiào shén me míng zì", "en_gloss": "What is your name", "tags": ["greeting", "basic"]}
+{"id": "24", "zh": "我叫", "pinyin": "wǒ jiào", "en_gloss": "My name is", "tags": ["greeting", "basic"]}
+{"id": "25", "zh": "很高兴认识你", "pinyin": "hěn gāo xìng rèn shi nǐ", "en_gloss": "Nice to meet you", "tags": ["greeting"]}
+{"id": "26", "zh": "多少钱", "pinyin": "duō shao qián", "en_gloss": "How much money", "tags": ["numbers", "basic"]}
+{"id": "27", "zh": "我要", "pinyin": "wǒ yào", "en_gloss": "I want", "tags": ["verb", "basic"]}
+{"id": "28", "zh": "不要", "pinyin": "bù yào", "en_gloss": "Don't want", "tags": ["verb", "basic"]}
+{"id": "29", "zh": "在哪里", "pinyin": "zài nǎ lǐ", "en_gloss": "Where", "tags": ["basic"]}
+{"id": "30", "zh": "这是什么", "pinyin": "zhè shì shén me", "en_gloss": "What is this", "tags": ["basic"]}
+{"id": "31", "zh": "那是", "pinyin": "nà shì", "en_gloss": "That is", "tags": ["basic"]}
+{"id": "32", "zh": "今天", "pinyin": "jīn tiān", "en_gloss": "Today", "tags": ["time"]}
+{"id": "33", "zh": "明天", "pinyin": "míng tiān", "en_gloss": "Tomorrow", "tags": ["time"]}
+{"id": "34", "zh": "昨天", "pinyin": "zuó tiān", "en_gloss": "Yesterday", "tags": ["time"]}
+{"id": "35", "zh": "现在", "pinyin": "xiàn zài", "en_gloss": "Now", "tags": ["time"]}
+{"id": "36", "zh": "几点", "pinyin": "jǐ diǎn", "en_gloss": "What time", "tags": ["time", "numbers"]}
+{"id": "37", "zh": "早上好", "pinyin": "zǎo shang hǎo", "en_gloss": "Good morning", "tags": ["greeting", "time"]}
+{"id": "38", "zh": "晚上好", "pinyin": "wǎn shang hǎo", "en_gloss": "Good evening", "tags": ["greeting", "time"]}
+{"id": "39", "zh": "我喜欢", "pinyin": "wǒ xǐ huān", "en_gloss": "I like", "tags": ["verb", "basic"]}
+{"id": "40", "zh": "我不喜欢", "pinyin": "wǒ bù xǐ huān", "en_gloss": "I don't like", "tags": ["verb", "basic"]}
+{"id": "41", "zh": "会", "pinyin": "huì", "en_gloss": "Can / Know how to", "tags": ["verb"]}
+{"id": "42", "zh": "不会", "pinyin": "bù huì", "en_gloss": "Cannot / Don't know how", "tags": ["verb"]}
+{"id": "43", "zh": "能", "pinyin": "néng", "en_gloss": "Can / Able to", "tags": ["verb"]}
+{"id": "44", "zh": "不能", "pinyin": "bù néng", "en_gloss": "Cannot / Unable to", "tags": ["verb"]}
+{"id": "45", "zh": "想", "pinyin": "xiǎng", "en_gloss": "Want to / Think", "tags": ["verb"]}
+{"id": "46", "zh": "不想", "pinyin": "bù xiǎng", "en_gloss": "Don't want to", "tags": ["verb"]}
+{"id": "47", "zh": "看", "pinyin": "kàn", "en_gloss": "Look / Watch", "tags": ["verb"]}
+{"id": "48", "zh": "听", "pinyin": "tīng", "en_gloss": "Listen", "tags": ["verb"]}
+{"id": "49", "zh": "说", "pinyin": "shuō", "en_gloss": "Speak", "tags": ["verb"]}
+{"id": "50", "zh": "读", "pinyin": "dú", "en_gloss": "Read", "tags": ["verb"]}
+{"id": "51", "zh": "写", "pinyin": "xiě", "en_gloss": "Write", "tags": ["verb"]}
+{"id": "52", "zh": "学习", "pinyin": "xué xí", "en_gloss": "Study / Learn", "tags": ["verb"]}
+{"id": "53", "zh": "工作", "pinyin": "gōng zuò", "en_gloss": "Work", "tags": ["verb"]}
+{"id": "54", "zh": "睡觉", "pinyin": "shuì jiào", "en_gloss": "Sleep", "tags": ["verb"]}
+{"id": "55", "zh": "起床", "pinyin": "qǐ chuáng", "en_gloss": "Get up", "tags": ["verb"]}
+{"id": "56", "zh": "大", "pinyin": "dà", "en_gloss": "Big", "tags": ["adjective"]}
+{"id": "57", "zh": "小", "pinyin": "xiǎo", "en_gloss": "Small", "tags": ["adjective"]}
+{"id": "58", "zh": "好", "pinyin": "hǎo", "en_gloss": "Good", "tags": ["adjective"]}
+{"id": "59", "zh": "坏", "pinyin": "huài", "en_gloss": "Bad", "tags": ["adjective"]}
+{"id": "60", "zh": "新", "pinyin": "xīn", "en_gloss": "New", "tags": ["adjective"]}
+{"id": "61", "zh": "旧", "pinyin": "jiù", "en_gloss": "Old", "tags": ["adjective"]}
+{"id": "62", "zh": "热", "pinyin": "rè", "en_gloss": "Hot", "tags": ["adjective"]}
+{"id": "63", "zh": "冷", "pinyin": "lěng", "en_gloss": "Cold", "tags": ["adjective"]}
+{"id": "64", "zh": "快", "pinyin": "kuài", "en_gloss": "Fast", "tags": ["adjective"]}
+{"id": "65", "zh": "慢", "pinyin": "màn", "en_gloss": "Slow", "tags": ["adjective"]}
+{"id": "66", "zh": "贵", "pinyin": "guì", "en_gloss": "Expensive", "tags": ["adjective"]}
+{"id": "67", "zh": "便宜", "pinyin": "pián yi", "en_gloss": "Cheap", "tags": ["adjective"]}
+{"id": "68", "zh": "这个", "pinyin": "zhè ge", "en_gloss": "This", "tags": ["basic"]}
+{"id": "69", "zh": "那个", "pinyin": "nà ge", "en_gloss": "That", "tags": ["basic"]}
+{"id": "70", "zh": "什么", "pinyin": "shén me", "en_gloss": "What", "tags": ["basic"]}
+{"id": "71", "zh": "谁", "pinyin": "shéi", "en_gloss": "Who", "tags": ["basic"]}
+{"id": "72", "zh": "什么时候", "pinyin": "shén me shí hou", "en_gloss": "When", "tags": ["time", "basic"]}
+{"id": "73", "zh": "为什么", "pinyin": "wèi shén me", "en_gloss": "Why", "tags": ["basic"]}
+{"id": "74", "zh": "怎么", "pinyin": "zěn me", "en_gloss": "How", "tags": ["basic"]}
+{"id": "75", "zh": "多少", "pinyin": "duō shao", "en_gloss": "How many / How much", "tags": ["numbers", "basic"]}
+{"id": "76", "zh": "几", "pinyin": "jǐ", "en_gloss": "How many / Several", "tags": ["numbers", "basic"]}
+{"id": "77", "zh": "和", "pinyin": "hé", "en_gloss": "And", "tags": ["basic"]}
+{"id": "78", "zh": "或者", "pinyin": "huò zhě", "en_gloss": "Or", "tags": ["basic"]}
+{"id": "79", "zh": "但是", "pinyin": "dàn shì", "en_gloss": "But", "tags": ["basic"]}
+{"id": "80", "zh": "因为", "pinyin": "yīn wèi", "en_gloss": "Because", "tags": ["basic"]}
+{"id": "81", "zh": "所以", "pinyin": "suǒ yǐ", "en_gloss": "So / Therefore", "tags": ["basic"]}
+{"id": "82", "zh": "如果", "pinyin": "rú guǒ", "en_gloss": "If", "tags": ["basic"]}
+{"id": "83", "zh": "家", "pinyin": "jiā", "en_gloss": "Home / Family", "tags": ["basic"]}
+{"id": "84", "zh": "学校", "pinyin": "xué xiào", "en_gloss": "School", "tags": ["basic"]}
+{"id": "85", "zh": "公司", "pinyin": "gōng sī", "en_gloss": "Company", "tags": ["basic"]}
+{"id": "86", "zh": "商店", "pinyin": "shāng diàn", "en_gloss": "Store / Shop", "tags": ["basic"]}
+{"id": "87", "zh": "医院", "pinyin": "yī yuàn", "en_gloss": "Hospital", "tags": ["basic"]}
+{"id": "88", "zh": "银行", "pinyin": "yín háng", "en_gloss": "Bank", "tags": ["basic"]}
+{"id": "89", "zh": "饭店", "pinyin": "fàn diàn", "en_gloss": "Restaurant", "tags": ["food", "basic"]}
+{"id": "90", "zh": "咖啡", "pinyin": "kā fēi", "en_gloss": "Coffee", "tags": ["food"]}
+{"id": "91", "zh": "茶", "pinyin": "chá", "en_gloss": "Tea", "tags": ["food"]}
+{"id": "92", "zh": "水", "pinyin": "shuǐ", "en_gloss": "Water", "tags": ["food"]}
+{"id": "93", "zh": "米饭", "pinyin": "mǐ fàn", "en_gloss": "Rice", "tags": ["food"]}
+{"id": "94", "zh": "面条", "pinyin": "miàn tiáo", "en_gloss": "Noodles", "tags": ["food"]}
+{"id": "95", "zh": "苹果", "pinyin": "píng guǒ", "en_gloss": "Apple", "tags": ["food"]}
+{"id": "96", "zh": "香蕉", "pinyin": "xiāng jiāo", "en_gloss": "Banana", "tags": ["food"]}
+{"id": "97", "zh": "我饿了", "pinyin": "wǒ è le", "en_gloss": "I am hungry", "tags": ["food", "basic"]}
+{"id": "98", "zh": "我渴了", "pinyin": "wǒ kě le", "en_gloss": "I am thirsty", "tags": ["food", "basic"]}
+{"id": "99", "zh": "我累了", "pinyin": "wǒ lèi le", "en_gloss": "I am tired", "tags": ["basic"]}
+{"id": "100", "zh": "我明白了", "pinyin": "wǒ míng bái le", "en_gloss": "I understand", "tags": ["basic"]}
