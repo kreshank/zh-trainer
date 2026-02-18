@@ -1,7 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend import models
+from backend import models, storage, srs
 
 app = FastAPI(title="ZhTrainer")
 
@@ -44,3 +44,36 @@ def test_models():
         }
     except Exception as e:
         return {"status": "error", "error": str(e)}
+
+
+@app.get("/test-srs")
+def test_srs():
+    """Verify SRS: next phrase selection and optional grade simulation."""
+    phrases = storage.load_phrases()
+    srs_data = storage.load_srs()
+    next_p = srs.get_next_phrase(phrases, srs_data)
+    sample = dict(list(srs_data.items())[:3])
+    return {
+        "next_phrase": next_p,
+        "srs_entry_count": len(srs_data),
+        "srs_sample": sample,
+    }
+
+
+@app.post("/test-srs/grade")
+def test_srs_grade(
+    phrase_id: str = Query(...),
+    grade: str = Query(...),
+):
+    """Apply a grade and save; return updated next phrase (for Step 3 verification)."""
+    phrases = storage.load_phrases()
+    srs_data = storage.load_srs()
+    srs.update_card(srs_data, phrase_id, grade.lower())
+    storage.save_srs(srs_data)
+    next_p = srs.get_next_phrase(phrases, srs_data)
+    return {
+        "graded": phrase_id,
+        "grade": grade,
+        "next_phrase": next_p,
+        "updated_srs_entry": srs_data.get(phrase_id),
+    }
