@@ -22,11 +22,24 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   }
 });
 
+async function openPracticePopup() {
+  try {
+    const win = await chrome.windows.getLastFocused();
+    if (win?.id != null) {
+      await chrome.windows.update(win.id, { focused: true });
+    }
+    await chrome.action.openPopup();
+  } catch (_) {
+    // No active window or openPopup not allowed (e.g. no window focused)
+    // User can click the extension icon to open the popup
+  }
+}
+
 chrome.notifications.onButtonClicked.addListener((id, index) => {
   if (id !== NOTIFICATION_ID) return;
   chrome.notifications.clear(id);
   if (index === 0) {
-    chrome.action.openPopup();
+    openPracticePopup();
   } else if (index === 1) {
     chrome.alarms.create(ALARM_NAME, { delayInMinutes: 10 });
   }
@@ -35,6 +48,6 @@ chrome.notifications.onButtonClicked.addListener((id, index) => {
 chrome.notifications.onClicked.addListener((id) => {
   if (id === NOTIFICATION_ID) {
     chrome.notifications.clear(id);
-    chrome.action.openPopup();
+    openPracticePopup();
   }
 });

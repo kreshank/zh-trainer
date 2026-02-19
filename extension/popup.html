@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ZhTrainer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>ZhTrainer</h1>
+
+    <div id="loading" class="panel">
+      <p>Loading phrase…</p>
+    </div>
+
+    <div id="error" class="panel hidden">
+      <p id="errorText"></p>
+      <button type="button" id="retryBtn">Retry</button>
+    </div>
+
+    <div id="practice" class="panel hidden">
+      <div class="phrase">
+        <div id="zh" class="zh"></div>
+        <div id="pinyin" class="pinyin"></div>
+      </div>
+      <label>Your translation</label>
+      <textarea id="input" rows="2" placeholder="Type in English…" wrap="soft"></textarea>
+      <button type="button" id="submitBtn">Submit</button>
+    </div>
+
+    <div id="feedback" class="panel hidden">
+      <h2>Feedback</h2>
+      <div class="scoreRow">
+        <span id="scoreVal" class="scoreVal"></span>
+        <span id="verdict" class="verdict"></span>
+      </div>
+      <p><strong>Model:</strong> <span id="modelTrans"></span></p>
+      <ul id="reasons"></ul>
+      <p class="gradeLabel">How did you know it?</p>
+      <div class="gradeRow">
+        <button type="button" class="gradeBtn again" data-grade="again">Again</button>
+        <button type="button" class="gradeBtn hard" data-grade="hard">Hard</button>
+        <button type="button" class="gradeBtn good" data-grade="good">Good</button>
+        <button type="button" class="gradeBtn easy" data-grade="easy">Easy</button>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

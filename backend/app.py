@@ -7,6 +7,11 @@ from pydantic import BaseModel
 from backend import models, storage, srs, scoring
 
 
+class ScoreBody(BaseModel):
+    phrase_id: str
+    user_translation: str
+
+
 class GradeBody(BaseModel):
     phrase_id: str
     user_translation: str
@@ -106,14 +111,10 @@ def get_next():
     }
 
 
-@app.post("/grade")
-def grade(body: GradeBody):
-    """Score the translation, update SRS with grade, return feedback."""
-    valid = ("again", "hard", "good", "easy")
-    if body.grade.lower() not in valid:
-        raise HTTPException(400, detail=f"grade must be one of: {valid}")
+@app.post("/score")
+def score(body: ScoreBody):
+    """Score the translation only (no SRS update). Returns feedback for display."""
     phrases = storage.load_phrases()
-    srs_data = storage.load_srs()
     phrase = next((p for p in phrases if p["id"] == body.phrase_id), None)
     if phrase is None:
         raise HTTPException(404, detail="Phrase not found")
@@ -123,14 +124,27 @@ def grade(body: GradeBody):
     result = scoring.score_translation(
         phrase["zh"], body.user_translation, mt_en, emb, en_gloss=en_gloss
     )
-    srs.update_card(srs_data, body.phrase_id, body.grade.lower())
-    storage.save_srs(srs_data)
     return {
         "score": result["score"],
         "verdict": result["verdict"],
         "reasons": result["reasons"],
         "model_translation": mt_en,
     }
+
+
+@app.post("/grade")
+def grade(body: GradeBody):
+    """Update SRS with grade (call after user has seen feedback from POST /score)."""
+    valid = ("again", "hard", "good", "easy")
+    if body.grade.lower() not in valid:
+        raise HTTPException(400, detail=f"grade must be one of: {valid}")
+    phrases = storage.load_phrases()
+    srs_data = storage.load_srs()
+    if not any(p["id"] == body.phrase_id for p in phrases):
+        raise HTTPException(404, detail="Phrase not found")
+    srs.update_card(srs_data, body.phrase_id, body.grade.lower())
+    storage.save_srs(srs_data)
+    return {"status": "ok"}
 
 
 @app.get("/stats")

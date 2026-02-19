@@ -3,15 +3,8 @@
   "name": "ZhTrainer",
   "version": "1.0.0",
   "description": "In browser character training",
-  "permissions": [
-    "alarms",
-    "notifications",
-    "storage"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "action": {
-    "default_popup": "popup.html"
-  }
+  "permissions": ["alarms", "notifications", "storage", "windows"],
+  "host_permissions": ["http://localhost:8000/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html"}
 }
