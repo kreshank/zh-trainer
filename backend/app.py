@@ -1,8 +1,16 @@
 from typing import Optional
-from fastapi import FastAPI, Query
+
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 from backend import models, storage, srs, scoring
+
+
+class GradeBody(BaseModel):
+    phrase_id: str
+    user_translation: str
+    grade: str  # again | hard | good | easy
 
 app = FastAPI(title="ZhTrainer")
 
@@ -77,6 +85,75 @@ def test_srs_grade(
         "grade": grade,
         "next_phrase": next_p,
         "updated_srs_entry": srs_data.get(phrase_id),
+    }
+
+
+@app.get("/next")
+def get_next():
+    """Return the next phrase to practice (SRS due)."""
+    phrases = storage.load_phrases()
+    srs_data = storage.load_srs()
+    if not phrases:
+        raise HTTPException(status_code=404, detail="No phrases available")
+    next_p = srs.get_next_phrase(phrases, srs_data)
+    if next_p is None:
+        next_p = phrases[0]
+    return {
+        "id": next_p["id"],
+        "zh": next_p["zh"],
+        "pinyin": next_p["pinyin"],
+        "en_gloss": next_p["en_gloss"],
+    }
+
+
+@app.post("/grade")
+def grade(body: GradeBody):
+    """Score the translation, update SRS with grade, return feedback."""
+    valid = ("again", "hard", "good", "easy")
+    if body.grade.lower() not in valid:
+        raise HTTPException(400, detail=f"grade must be one of: {valid}")
+    phrases = storage.load_phrases()
+    srs_data = storage.load_srs()
+    phrase = next((p for p in phrases if p["id"] == body.phrase_id), None)
+    if phrase is None:
+        raise HTTPException(404, detail="Phrase not found")
+    mt_en = models.translate_zh_to_en(phrase["zh"])
+    emb = models.load_embedding_model()
+    en_gloss = phrase.get("en_gloss") if len(phrase.get("zh", "").strip()) <= 6 else None
+    result = scoring.score_translation(
+        phrase["zh"], body.user_translation, mt_en, emb, en_gloss=en_gloss
+    )
+    srs.update_card(srs_data, body.phrase_id, body.grade.lower())
+    storage.save_srs(srs_data)
+    return {
+        "score": result["score"],
+        "verdict": result["verdict"],
+        "reasons": result["reasons"],
+        "model_translation": mt_en,
+    }
+
+
+@app.get("/stats")
+def stats():
+    """Return review statistics."""
+    phrases = storage.load_phrases()
+    srs_data = storage.load_srs()
+    total = len(phrases)
+    reviewed = len(srs_data)
+    grade_counts = {"again": 0, "hard": 0, "good": 0, "easy": 0}
+    total_reviews = 0
+    for card in srs_data.values():
+        for h in card.get("history", []):
+            g = h.get("grade", "").lower()
+            if g in grade_counts:
+                grade_counts[g] += 1
+                total_reviews += 1
+    return {
+        "total_phrases": total,
+        "reviewed_phrases": reviewed,
+        "new_phrases": total - reviewed,
+        "total_reviews": total_reviews,
+        "reviews_by_grade": grade_counts,
     }
 
 
