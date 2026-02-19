@@ -89,7 +89,7 @@ def score_translation(
     embedding_model: from models.load_embedding_model() (e5-small).
     en_gloss: optional reference from phrase data; used for short-phrase path.
     """
-    user_en = (user_en or "").strip()
+    user_en = re.sub(r"\s+", " ", (user_en or "").strip())
     mt_en = (mt_en or "").strip()
     if not user_en:
         return {"score": 0.0, "verdict": "poor", "reasons": ["Empty translation."]}

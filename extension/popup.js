@@ -2,6 +2,7 @@ const API = 'http://localhost:8000';
 let current = null;
 
 const loading = document.getElementById('loading');
+const loadingMsg = document.getElementById('loadingMsg');
 const error = document.getElementById('error');
 const errorText = document.getElementById('errorText');
 const retryBtn = document.getElementById('retryBtn');
@@ -22,11 +23,28 @@ function show(...panels) {
   });
 }
 
+function normalizeInput(text) {
+  return (text || '').trim().replace(/\s+/g, ' ');
+}
+
+function setLoadingMessage(msg) {
+  if (loadingMsg) loadingMsg.textContent = msg;
+}
+
 async function fetchNext() {
   show(loading);
+  setLoadingMessage('Loading phrase…');
   try {
     const r = await fetch(`${API}/next`);
-    if (!r.ok) throw new Error(r.statusText || 'Backend error');
+    if (!r.ok) {
+      const errBody = await r.text();
+      let detail = r.statusText;
+      try {
+        const j = JSON.parse(errBody);
+        if (j.detail) detail = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail);
+      } catch (_) {}
+      throw new Error(`${r.status}: ${detail}`);
+    }
     current = await r.json();
     zhEl.textContent = current.zh;
     pinyinEl.textContent = current.pinyin;
@@ -34,22 +52,36 @@ async function fetchNext() {
     show(practice);
     inputEl.focus();
   } catch (e) {
-    errorText.textContent = e.message || 'Cannot reach backend. Start the server.';
+    const isNetwork = e.name === 'TypeError' && (e.message.includes('fetch') || e.message.includes('Failed'));
+    errorText.textContent = isNetwork
+      ? 'Backend not running. Start the server (uvicorn backend.app:app).'
+      : (e.message || 'Something went wrong.');
     show(error);
   }
 }
 
 async function onSubmit() {
-  const text = inputEl.value.trim();
+  const raw = inputEl.value;
+  const text = normalizeInput(raw);
   if (!text || !current) return;
+  const origLabel = submitBtn.textContent;
   submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting…';
   try {
     const r = await fetch(`${API}/score`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phrase_id: current.id, user_translation: text }),
     });
-    if (!r.ok) throw new Error(await r.text());
+    if (!r.ok) {
+      const errBody = await r.text();
+      let detail = r.statusText;
+      try {
+        const j = JSON.parse(errBody);
+        if (j.detail) detail = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail);
+      } catch (_) {}
+      throw new Error(detail || errBody || 'Request failed');
+    }
     const data = await r.json();
     scoreVal.textContent = `${Math.round(data.score * 100)}%`;
     verdictEl.textContent = data.verdict;
@@ -63,6 +95,7 @@ async function onSubmit() {
     show(error);
   } finally {
     submitBtn.disabled = false;
+    submitBtn.textContent = origLabel;
   }
 }
 
@@ -76,6 +109,8 @@ async function onGrade(grade) {
   if (!current || !current._lastTranslation) return;
   const btns = document.querySelectorAll('.gradeBtn');
   btns.forEach(b => b.disabled = true);
+  show(loading);
+  setLoadingMessage('Saving…');
   try {
     const r = await fetch(`${API}/grade`, {
       method: 'POST',
@@ -86,10 +121,18 @@ async function onGrade(grade) {
         grade,
       }),
     });
-    if (!r.ok) throw new Error(await r.text());
+    if (!r.ok) {
+      const errBody = await r.text();
+      let detail = r.statusText;
+      try {
+        const j = JSON.parse(errBody);
+        if (j.detail) detail = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail);
+      } catch (_) {}
+      throw new Error(detail || errBody || 'Failed to save grade');
+    }
     await fetchNext();
   } catch (e) {
-    errorText.textContent = e.message || 'Failed to save grade';
+    errorText.textContent = e.message || 'Failed to save grade. Check backend.';
     show(error);
     btns.forEach(b => b.disabled = false);
   }
