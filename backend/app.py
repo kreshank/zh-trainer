@@ -1,7 +1,8 @@
+from typing import Optional
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend import models, storage, srs
+from backend import models, storage, srs, scoring
 
 app = FastAPI(title="ZhTrainer")
 
@@ -77,3 +78,16 @@ def test_srs_grade(
         "next_phrase": next_p,
         "updated_srs_entry": srs_data.get(phrase_id),
     }
+
+
+@app.get("/test-score")
+def test_score(
+    src_zh: str = Query("你好"),
+    user_en: str = Query("hello"),
+    en_gloss: Optional[str] = Query(None),
+):
+    """Score a translation. For short src_zh (≤6 chars), pass en_gloss to use reference-based scoring."""
+    mt_en = models.translate_zh_to_en(src_zh)
+    emb = models.load_embedding_model()
+    result = scoring.score_translation(src_zh, user_en, mt_en, emb, en_gloss=en_gloss)
+    return {"model_translation": mt_en, "short_phrase": len(src_zh.strip()) <= 6, **result}
